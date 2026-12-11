@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redewendungen Challenge</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: radial-gradient(circle at top, #26345d, #090d19 65%);
+}
+
+.game {
+  width: 100%;
+  max-width: 650px;
+  padding: 30px;
+  border: 1px solid #394768;
+  border-radius: 22px;
+  background: #151e34;
+  box-shadow: 0 20px 60px #0008;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #35405b;
+  padding-bottom: 20px;
+}
+
+.logo { font-weight: 900; letter-spacing: 1px; }
+.logo span { color: #a58aff; }
+
+.tag {
+  color: #bba8ff;
+  background: #30294e;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+.screen { text-align: center; padding: 35px 0 15px; }
+
+.icon {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.eyebrow {
+  color: #a58aff;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+h1 { font-size: 42px; margin: 15px 0; }
+h1 span { color: #a58aff; }
+
+.description {
+  color: #aeb8cf;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 30px 0;
+}
+
+.stat {
+  padding: 16px 5px;
+  border-radius: 12px;
+  background: #202b46;
+}
+
+.stat strong {
+  display: block;
+  color: #a58aff;
+  font-size: 25px;
+}
+
+.stat small { color: #aeb8cf; font-size: 10px; }
+
+.main-btn {
+  width: 100%;
+  padding: 17px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(100deg, #7652e9, #a16cff);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.main-btn:hover { filter: brightness(1.15); }
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.score {
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #30294e;
+  color: #c9baff;
+}
+
+.progress {
+  height: 9px;
+  background: #303b55;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0 25px;
+}
+
+#bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7652e9, #42d8e6);
+  transition: width .3s;
+}
+
+.question-card {
+  background: #202b46;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 18px;
+}
+
+.question-card small {
+  color: #a58aff;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+#question { font-size: 26px; line-height: 1.3; }
+
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.answer {
+  padding: 17px;
+  min-height: 75px;
+  background: #263451;
+  color: white;
+  border: 1px solid #455371;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+}
+
+.answer:hover:not(:disabled) {
+  border-color: #a58aff;
+  background: #343052;
+}
+
+.answer:disabled { cursor: default; opacity: 1; }
+
+.answer.correct {
+  background: #14513d;
+  border-color: #40d99a;
+}
+
+.answer.wrong {
+  background: #5b2634;
+  border-color: #ff7185;
+}
+
+#feedback {
+  min-height: 50px;
+  margin: 18px 0;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+[hidden] { display: none !important; }
+
+footer {
+  border-top: 1px solid #35405b;
+  padding-top: 20px;
+  text-align: center;
+  color: #7886a3;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+@media(max-width: 500px) {
+  .game { padding: 20px; }
+  h1 { font-size: 34px; }
+  .answers { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+<main class="game">
+<header>
+  <div class="logo">SPRICH<span>WÖRTLICH</span></div>
+  <div class="tag">QUIZ CHALLENGE</div>
+</header>
+
+<section id="start" class="screen">
+  <div class="icon">💬</div>
+  <p class="eyebrow">BIST DU BEREIT?</p>
+  <h1>Redewendungen<br><span>Meister</span></h1>
+  <p class="description">
+    50 Redewendungen. 10 zufällige Fragen.
+    Wie viele Punkte schaffst du?
+  </p>
+
+  <div class="stats">
+    <div class="stat"><strong>50</strong><small>REDEWENDUNGEN</small></div>
+    <div class="stat"><strong>10</strong><small>FRAGEN</small></div>
+    <div class="stat"><strong>100</strong><small>PUNKTE</small></div>
+  </div>
+
+  <button class="main-btn" id="startBtn" type="button">QUIZ STARTEN →</button>
+</section>
+
+<section id="quiz" hidden>
+  <div class="top">
+    <div>
+      <p class="eyebrow">DEINE CHALLENGE</p>
+      <h2 id="number">Frage 1 / 10</h2>
+    </div>
+    <div class="score">Punkte: <strong id="points">0</strong></div>
+  </div>
+
+  <div class="progress"><div id="bar"></div></div>
+
+  <div class="question-card">
+    <small>WAS BEDEUTET DIESE REDEWENDUNG?</small>
+    <h2 id="question"></h2>
+  </div>
+
+  <div class="answers" id="answers"></div>
+  <p id="feedback"></p>
+  <button class="main-btn" id="nextBtn" type="button" hidden>WEITER →</button>
+</section>
+
+<section id="end" class="screen" hidden>
+  <div class="icon">🏆</div>
+  <p class="eyebrow">QUIZ ABGESCHLOSSEN</p>
+  <h1 id="resultTitle">Geschafft!</h1>
+  <h2><span id="finalPoints">0</span> / 100 Punkte</h2>
+  <p id="resultText" class="description"></p>
+  <button class="main-btn" id="againBtn" type="button">NOCHMAL SPIELEN ↻</button>
+</section>
+
+<footer>REDEWENDUNGEN CHALLENGE • TESTE DEIN WISSEN</footer>
+</main>
+
+<script>
+(() => {
+const phrases = [
+["Tomaten auf den Augen haben","Etwas Offensichtliches nicht sehen",["Sehr müde sein","Wütend sein","Gut kochen können"]],
+["Ins kalte Wasser springen","Etwas Neues wagen, ohne vorbereitet zu sein",["Schwimmen lernen","Eine Pause machen","Jemanden erschrecken"]],
+["Die Katze im Sack kaufen","Etwas kaufen, ohne es vorher genau zu prüfen",["Ein Haustier kaufen","Etwas verschenken","Etwas verlieren"]],
+["Jemandem die Daumen drücken","Jemandem Glück wünschen",["Jemanden ärgern","Jemandem helfen","Jemanden warnen"]],
+["Auf dem Schlauch stehen","Etwas nicht verstehen",["Sehr schnell sein","Durstig sein","Keine Zeit haben"]],
+["Zwei Fliegen mit einer Klappe schlagen","Zwei Dinge gleichzeitig erledigen",["Zwei Fehler machen","Zwei Personen treffen","Schnell weglaufen"]],
+["Den Nagel auf den Kopf treffen","Genau das Richtige sagen",["Etwas kaputt machen","Sich verletzen","Einen Fehler machen"]],
+["Um den heissen Brei herumreden","Nicht direkt sagen, worum es geht",["Über Essen sprechen","Sehr lange reden","Jemanden loben"]],
+["Die Nase voll haben","Etwas satt haben oder genug davon haben",["Erkältet sein","Hungrig sein","Neugierig sein"]],
+["Jemandem einen Bären aufbinden","Jemandem eine Lügengeschichte erzählen",["Jemandem ein Geschenk machen","Jemanden beschützen","Jemanden einladen"]],
+["Ein Brett vor dem Kopf haben","Etwas Offensichtliches nicht verstehen",["Sehr schlau sein","Kopfschmerzen haben","Sportlich sein"]],
+["Auf Wolke sieben schweben","Sehr glücklich verliebt sein",["Träumen","Sehr müde sein","Angst haben"]],
+["Den Kopf in den Sand stecken","Ein Problem ignorieren",["Sich ausruhen","Nach etwas suchen","Sich verstecken"]],
+["Einen Frosch im Hals haben","Heiser sein oder eine kratzige Stimme haben",["Angst haben","Laut lachen","Durstig sein"]],
+["Mit dem linken Fuss aufstehen","Schlechte Laune haben",["Früh aufstehen","Sport machen","Glück haben"]],
+["Die Ohren spitzen","Sehr aufmerksam zuhören",["Schlecht hören","Jemanden rufen","Musik machen"]],
+["Jemandem auf der Nase herumtanzen","Jemanden ausnutzen oder nicht ernst nehmen",["Mit jemandem tanzen","Jemanden besuchen","Jemandem helfen"]],
+["Etwas auf die lange Bank schieben","Etwas immer wieder verschieben",["Etwas reparieren","Lange warten","Etwas vergessen"]],
+["Hals über Kopf","Sehr schnell und ohne lange nachzudenken",["Sehr vorsichtig","Sehr langsam","Sehr glücklich"]],
+["Aus allen Wolken fallen","Sehr überrascht sein",["Sehr müde sein","Sich freuen","Etwas verlieren"]],
+["Die Kirche im Dorf lassen","Nicht übertreiben",["In die Kirche gehen","Eine Reise machen","Etwas vergessen"]],
+["Jemandem einen Korb geben","Jemanden abweisen",["Jemandem helfen","Etwas schenken","Jemanden besuchen"]],
+["Auf eigene Faust","Etwas allein und selbstständig machen",["Etwas heimlich stehlen","Etwas zufällig finden","Etwas gemeinsam machen"]],
+["Den Faden verlieren","Nicht mehr wissen, worüber man gesprochen hat",["Etwas kaputt machen","Sich verlaufen","Etwas gewinnen"]],
+["Schwein haben","Glück haben",["Ein Haustier besitzen","Pech haben","Reich sein"]],
+["Jemandem die kalte Schulter zeigen","Jemanden absichtlich ignorieren",["Jemanden begrüssen","Jemanden umarmen","Jemanden warnen"]],
+["Etwas ausbaden müssen","Für die Fehler anderer die Folgen tragen",["Etwas trinken","Etwas aufräumen","Etwas geniessen"]],
+["Den Mund zu voll nehmen","Zu viel versprechen oder angeben",["Zu viel essen","Leise sprechen","Sich entschuldigen"]],
+["Ein Auge zudrücken","Einen Fehler absichtlich übersehen",["Schlafen gehen","Genau hinschauen","Jemanden beobachten"]],
+["Jemandem einen Strich durch die Rechnung machen","Jemandes Plan verhindern",["Jemandem helfen","Etwas ausrechnen","Etwas aufschreiben"]],
+["Auf Nummer sicher gehen","Besonders vorsichtig sein",["Etwas riskieren","Schnell handeln","Etwas vergessen"]],
+["Die Flinte ins Korn werfen","Aufgeben",["Etwas suchen","Sich freuen","Jemanden erschrecken"]],
+["Ein Haar in der Suppe finden","An etwas ständig etwas auszusetzen haben",["Etwas kochen","Sehr hungrig sein","Etwas verlieren"]],
+["Jemandem Honig ums Maul schmieren","Jemandem übertrieben schmeicheln",["Jemandem helfen","Jemanden beleidigen","Jemanden warnen"]],
+["Auf dem Teppich bleiben","Realistisch und bescheiden bleiben",["Aufräumen","Zu Hause bleiben","Sich verstecken"]],
+["Nicht alle Tassen im Schrank haben","Sich verrückt oder unvernünftig verhalten",["Sehr ordentlich sein","Gut aufpassen","Viel trinken"]],
+["Den Ball flach halten","Ruhig bleiben und nicht übertreiben",["Fussball spielen","Schnell rennen","Etwas verstecken"]],
+["Jemandem den Kopf waschen","Jemanden deutlich zurechtweisen",["Jemandem die Haare schneiden","Jemanden loben","Jemanden besuchen"]],
+["Das Handtuch werfen","Aufgeben",["Sport machen","Etwas reinigen","Jemanden begrüssen"]],
+["Die Kuh vom Eis holen","Eine schwierige Situation lösen",["Ein Tier retten","Etwas einfrieren","Einen Fehler machen"]],
+["Etwas im Auge behalten","Etwas weiterhin beobachten",["Etwas vergessen","Etwas verlieren","Etwas kaufen"]],
+["Jemandem geht ein Licht auf","Jemand versteht plötzlich etwas",["Jemand wird müde","Jemand bekommt Angst","Jemand macht das Licht aus"]],
+["Auf dem Holzweg sein","Sich irren",["Im Wald spazieren","Etwas bauen","Den richtigen Weg finden"]],
+["Das ist Schnee von gestern","Das ist längst vorbei und nicht mehr wichtig",["Es schneit","Etwas ist neu","Etwas ist schwierig"]],
+["Jemandem die Show stehlen","Mehr Aufmerksamkeit bekommen als jemand anderes",["Eine Aufführung absagen","Jemanden einladen","Etwas verlieren"]],
+["Sich etwas aus den Fingern saugen","Etwas erfinden",["Etwas basteln","Etwas vergessen","Etwas aufheben"]],
+["Etwas an die grosse Glocke hängen","Etwas überall weitererzählen",["Etwas verstecken","Laut singen","Jemanden anrufen"]],
+["Klar Schiff machen","Ordnung schaffen oder etwas bereinigen",["Ein Schiff kaufen","Eine Reise planen","Etwas kaputt machen"]],
+["Jemandem einen Floh ins Ohr setzen","Jemandem eine Idee einreden",["Jemanden erschrecken","Jemandem ein Tier schenken","Jemanden ignorieren"]]
+];
+
+let questions = [];
+let current = 0;
+let points = 0;
+let answered = false;
+
+const $ = id => document.getElementById(id);
+
+function shuffle(array) {
+  const copy = [...array];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function startGame() {
+  questions = shuffle(phrases).slice(0, 10);
+  current = 0;
+  points = 0;
+
+  $("start").hidden = true;
+  $("end").hidden = true;
+  $("quiz").hidden = false;
+
+  showQuestion();
+}
+
+function showQuestion() {
+  answered = false;
+
+  const [phrase, correct, wrong] = questions[current];
+
+  $("number").textContent = `Frage ${current + 1} / 10`;
+  $("points").textContent = points;
+  $("bar").style.width = `${current * 10}%`;
+  $("question").textContent = `„${phrase}“`;
+  $("feedback").textContent = "";
+  $("nextBtn").hidden = true;
+
+  const choices = shuffle([correct, ...wrong]);
+  $("answers").innerHTML = "";
+
+  choices.forEach((choice, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "answer";
+    button.textContent = `${String.fromCharCode(65 + index)}. ${choice}`;
+
+    button.addEventListener("click", () => checkAnswer(button, choice, correct));
+
+    $("answers").appendChild(button);
+  });
+}
+
+function checkAnswer(button, choice, correct) {
+  if (answered) return;
+  answered = true;
+
+  document.querySelectorAll(".answer").forEach(answer => {
+    answer.disabled = true;
+    if (answer.textContent.slice(3) === correct) {
+      answer.classList.add("correct");
+    }
+  });
+
+  if (choice === correct) {
+    points += 10;
+    $("feedback").textContent = "Richtig! Sehr gut!";
+  } else {
+    button.classList.add("wrong");
+    $("feedback").textContent = `Leider falsch. Richtig ist: ${correct}`;
+  }
+
+  $("points").textContent = points;
+  $("nextBtn").hidden = false;
+  $("nextBtn").textContent = current === 9 ? "ERGEBNIS ANZEIGEN →" : "WEITER →";
+}
+
+function nextQuestion() {
+  if (!answered) return;
+
+  current++;
+
+  if (current < 10) {
+    showQuestion();
+  } else {
+    finishGame();
+  }
+}
+
+function finishGame() {
+  $("quiz").hidden = true;
+  $("end").hidden = false;
+  $("finalPoints").textContent = points;
+
+  if (points === 100) {
+    $("resultTitle").textContent = "Perfekt!";
+    $("resultText").textContent = "Du bist ein echter Redewendungen-Profi!";
+  } else if (points >= 70) {
+    $("resultTitle").textContent = "Sehr stark!";
+    $("resultText").textContent = "Du kennst dich richtig gut aus!";
+  } else if (points >= 40) {
+    $("resultTitle").textContent = "Gut gemacht!";
+    $("resultText").textContent = "Mit etwas Übung wirst du noch besser.";
+  } else {
+    $("resultTitle").textContent = "Weiter üben!";
+    $("resultText").textContent = "Starte eine neue Runde und versuche es nochmals.";
+  }
+}
+
+$("startBtn").addEventListener("click", startGame);
+$("nextBtn").addEventListener("click", nextQuestion);
+$("againBtn").addEventListener("click", startGame);
+})();
+</script>
+</body>
+</html>
